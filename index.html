@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ben Stebbins | Engineering Portfolio</title>
+  <meta name="description" content="Engineering portfolio of Ben Stebbins, Aeronautics & Astronautics student at the University of Washington.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* =========================================================
+   Blueprint Portfolio: screen styles + print (PDF) styles
+   ========================================================= */
+
+:root {
+  --bp-blue: #0f3a66;
+  --bp-blue-deep: #0a2a4c;
+  --bp-line: rgba(200, 225, 255, 0.85);
+  --bp-line-faint: rgba(200, 225, 255, 0.08);
+  --bp-text: #eaf3ff;
+  --bp-muted: #a9c4e4;
+  --bp-accent: #7fd3ff;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --max: 1000px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  line-height: 1.6;
+  color: var(--bp-text);
+  background-color: var(--bp-blue);
+  /* drafting grid: major + minor lines */
+  background-image:
+    linear-gradient(var(--bp-line-faint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-line-faint) 1px, transparent 1px),
+    linear-gradient(rgba(200,225,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,225,255,0.035) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+
+a { color: var(--bp-accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3, .eyebrow, .tb-label, .callout, .nav, dt {
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Sheets (bordered sections w/ corner ticks) ---------- */
+.sheet {
+  position: relative;
+  max-width: var(--max);
+  margin: 2.5rem auto;
+  padding: 2.5rem;
+  border: 1px solid var(--bp-line);
+  background: rgba(10, 42, 76, 0.35);
+}
+.sheet::before, .sheet::after {
+  content: "";
+  position: absolute;
+  width: 14px; height: 14px;
+  border-color: var(--bp-accent);
+  border-style: solid;
+}
+.sheet::before { top: -6px; left: -6px; border-width: 2px 0 0 2px; }
+.sheet::after  { bottom: -6px; right: -6px; border-width: 0 2px 2px 0; }
+
+/* ---------- Nav ---------- */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  border-bottom: 1px dashed var(--bp-line);
+  padding-bottom: 1rem;
+  margin-bottom: 3rem;
+}
+.nav ul { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav-mark { color: var(--bp-muted); }
+.btn {
+  border: 1px solid var(--bp-accent);
+  padding: 0.3rem 0.8rem;
+}
+.btn:hover { background: var(--bp-accent); color: var(--bp-blue-deep); text-decoration: none; }
+
+/* ---------- Title sheet ---------- */
+.title-sheet { margin-top: 2rem; }
+.eyebrow { color: var(--bp-muted); font-size: 0.85rem; text-transform: uppercase; margin: 0; }
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin: 0.3rem 0; font-weight: 500; }
+.subtitle { color: var(--bp-muted); font-size: 1.1rem; margin: 0 0 3rem; }
+
+.title-block {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--bp-line);
+  font-size: 0.9rem;
+}
+.title-block > div {
+  padding: 0.6rem 0.8rem;
+  border-right: 1px solid var(--bp-line);
+  display: flex; flex-direction: column;
+}
+.title-block > div:last-child { border-right: none; }
+.tb-label { font-size: 0.7rem; text-transform: uppercase; color: var(--bp-muted); }
+
+/* ---------- Section headings ---------- */
+h2 {
+  font-size: 1.4rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin: 0 0 1.5rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.callout {
+  display: inline-grid; place-items: center;
+  width: 2.2rem; height: 2.2rem;
+  border: 1px solid var(--bp-accent);
+  border-radius: 50%;
+  font-size: 0.85rem;
+  color: var(--bp-accent);
+}
+.lead { font-size: 1.05rem; max-width: 70ch; }
+
+/* ---------- Skills ---------- */
+.skills h3 { font-size: 0.85rem; text-transform: uppercase; color: var(--bp-muted); font-weight: 500; }
+.tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tags li {
+  font-family: var(--mono); font-size: 0.8rem;
+  border: 1px solid var(--bp-line);
+  padding: 0.2rem 0.6rem;
+}
+
+/* ---------- Projects ---------- */
+.project {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-top: 1px dashed var(--bp-line);
+}
+.project:first-of-type { border-top: none; padding-top: 0.5rem; }
+.project h3 { margin: 0 0 0.8rem; font-size: 1.2rem; font-weight: 500; }
+
+.img-placeholder, .project-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--bp-line);
+}
+.img-placeholder {
+  display: grid; place-items: center; text-align: center;
+  padding: 1rem;
+  font-family: var(--mono); font-size: 0.75rem; color: var(--bp-muted);
+  background:
+    linear-gradient(45deg, transparent 49.5%, var(--bp-line-faint) 49.5%, var(--bp-line-faint) 50.5%, transparent 50.5%),
+    linear-gradient(-45deg, transparent 49.5%, var(--bp-line-faint) 49.5%, var(--bp-line-faint) 50.5%, transparent 50.5%);
+}
+
+figure { margin: 0; }
+figcaption {
+  font-family: var(--mono); font-size: 0.7rem; color: var(--bp-muted);
+  margin-top: 0.3rem; letter-spacing: 0.04em;
+}
+.project-media { display: flex; flex-direction: column; gap: 0.8rem; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.gallery.single { grid-template-columns: 1fr; }
+.gallery.single img { aspect-ratio: 16 / 9; }
+.project-media img.plot { object-fit: contain; background: #fff; }
+
+.project-block {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--bp-line);
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+}
+.project-block > div { padding: 0.4rem 0.6rem; border-right: 1px solid var(--bp-line); }
+.project-block > div:last-child { border-right: none; }
+dt { font-size: 0.65rem; text-transform: uppercase; color: var(--bp-muted); }
+dd { margin: 0; }
+
+.results { padding-left: 1.1rem; color: var(--bp-muted); }
+
+/* ---------- Contact ---------- */
+.contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+.contact-list li { display: flex; gap: 1rem; align-items: baseline; }
+.contact-list .tb-label { width: 6rem; }
+
+footer { text-align: center; font-family: var(--mono); font-size: 0.75rem; color: var(--bp-muted); padding: 2rem; }
+
+.print-only { display: none; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  .sheet { margin: 1.25rem 0.75rem; padding: 1.5rem; }
+  .project { grid-template-columns: 1fr; }
+  .title-block { grid-template-columns: 1fr 1fr; }
+  .title-block > div:nth-child(2) { border-right: none; }
+  .title-block > div:nth-child(-n+2) { border-bottom: 1px solid var(--bp-line); }
+  .nav { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+}
+
+/* =========================================================
+   PRINT / PDF: white paper, dark blue linework
+   ========================================================= */
+@media print {
+  @page { size: letter; margin: 0.6in; }
+
+  :root {
+    --bp-line: #1d4f8a;
+    --bp-line-faint: transparent;
+    --bp-text: #111a26;
+    --bp-muted: #4a5f7a;
+    --bp-accent: #1d4f8a;
+  }
+
+  body { background: #fff; font-size: 10.5pt; }
+  .no-print { display: none !important; }
+  .print-only { display: block; }
+
+  .sheet {
+    max-width: none; margin: 0 2px 0.3in; padding: 0.25in 0.3in;
+    background: none;
+  }
+  .sheet::before, .sheet::after { display: none; }
+
+  .title-sheet { margin-top: 0; }
+  .subtitle { margin-bottom: 0.2in; }
+  .print-url { font-family: var(--mono); font-size: 9pt; color: var(--bp-muted); margin: 0 0 0.2in; }
+
+  .project { break-inside: avoid; page-break-inside: avoid; gap: 0.25in; padding: 0.2in 0; }
+  h2, h3 { break-after: avoid; }
+
+  .img-placeholder { background: #f3f6fa; }
+  .project-media img { max-height: 2.4in; }
+  .gallery img { max-height: 1.3in; }
+  a { color: var(--bp-text); }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ============ HEADER / TITLE SHEET ============ -->
+  <header class="sheet title-sheet">
+    <nav class="nav no-print">
+      <span class="nav-mark">BS-001</span>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#" onclick="window.print(); return false;" class="btn">Download PDF</a></li>
+      </ul>
+    </nav>
+
+    <div class="title-content">
+      <p class="eyebrow">Engineering Portfolio // Rev A</p>
+      <h1>Ben Stebbins</h1>
+      <p class="subtitle">Aeronautics &amp; Astronautics · University of Washington</p>
+      <p class="print-only print-url">View online: <span>yourdomain.com</span></p>
+    </div>
+
+    <div class="title-block">
+      <div><span class="tb-label">Drawn by</span><span>B. Stebbins</span></div>
+      <div><span class="tb-label">Discipline</span><span>A&amp;A / ME</span></div>
+      <div><span class="tb-label">Location</span><span>Seattle, WA</span></div>
+      <div><span class="tb-label">Sheet</span><span>1 of 1</span></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="sheet">
+      <h2><span class="callout">01</span> About</h2>
+      <p class="lead">
+        [Placeholder: 2–3 sentences. Who you are, what you're interested in (e.g. RF systems,
+        aerostructures, manufacturing), and what kind of internship you're looking for.]
+      </p>
+      <div class="skills">
+        <h3>Tools &amp; Skills</h3>
+        <ul class="tags">
+          <li>SolidWorks</li>
+          <li>3D Printing</li>
+          <li>ESP32 / Embedded C</li>
+          <li>RF &amp; Antenna Design</li>
+          <li>Soldering</li>
+          <li>Machining</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="sheet">
+      <h2><span class="callout">02</span> Projects</h2>
+
+      <!-- Project: Airfoil Machining -->
+      <article class="project">
+        <div class="project-media">
+          <div class="img-placeholder">FIG. 2.1 · Airfoil photo / CAD render</div>
+        </div>
+        <div class="project-body">
+          <h3>Airfoil Machining Project</h3>
+          <dl class="project-block">
+            <div><dt>Role</dt><dd>[Your role]</dd></div>
+            <div><dt>Date</dt><dd>2026 · In progress</dd></div>
+            <div><dt>Tools</dt><dd>[Machines, CAD/CAM software]</dd></div>
+          </dl>
+          <p>[Placeholder: you'll write this section.]</p>
+        </div>
+      </article>
+
+      <!-- Project: Gimbal -->
+      <article class="project">
+        <div class="project-media">
+          <div class="img-placeholder">FIG. 2.2 · Gimbal assembly</div>
+        </div>
+        <div class="project-body">
+          <h3>Two-Axis Antenna Tracking Gimbal</h3>
+          <dl class="project-block">
+            <div><dt>Role</dt><dd>[Your role]</dd></div>
+            <div><dt>Date</dt><dd>2025 – 2026</dd></div>
+            <div><dt>Tools</dt><dd>[Tools]</dd></div>
+          </dl>
+          <p>[Placeholder: you'll write this section.]</p>
+        </div>
+      </article>
+
+      <!-- Project: Yagi-Uda -->
+      <article class="project">
+        <div class="project-media">
+          <figure>
+            <img src="images/yagi-build.jpg" alt="Soldering the driven element of a Yagi-Uda antenna on the workbench" loading="lazy">
+            <figcaption>FIG. 2.3a · Soldering the driven element</figcaption>
+          </figure>
+          <div class="gallery">
+            <figure>
+              <img src="images/yagi-model.jpg" alt="4nec2 3D model of the Yagi-Uda element layout" loading="lazy">
+              <figcaption>FIG. 2.3b · 4nec2 model</figcaption>
+            </figure>
+            <figure>
+              <img class="plot" src="images/yagi-pattern.jpg" alt="Simulated radiation pattern at 2400 MHz, 14.2 dBi peak gain" loading="lazy">
+              <figcaption>FIG. 2.3c · Simulated pattern, 2.4 GHz</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>2.4 GHz Yagi-Uda Directional Antennas</h3>
+          <dl class="project-block">
+            <div><dt>Role</dt><dd>Designer / Builder</dd></div>
+            <div><dt>Date</dt><dd>2025</dd></div>
+            <div><dt>Tools</dt><dd>SolidWorks, 4nec2, MATLAB, ESP32</dd></div>
+          </dl>
+          <p>
+            Researched and built two Yagi-Uda antennas that direct and receive 2.4 GHz signals
+            up to 300 feet away with minimal loss. I started by studying earlier designs and
+            documenting the features the antennas needed and the constraints on each part, then
+            narrowed down the parts list and the build process.
+          </p>
+          <p>
+            Because of the boom's unusual geometry, 3D printing was the most practical way to make it.
+            I modeled the boom and stands in SolidWorks, following good design practice so they're easy
+            to modify later. I installed 1 mm copper elements at the designed spacings and soldered the
+            driven element to a coax cable connected to an ESP32.
+          </p>
+          <p>
+            After the build, I measured gain and directionality and compared them with predictions
+            from 4nec2 simulations. I plotted the results in MATLAB to find the antennas' efficiency
+            relative to the model and to track down the sources of any differences.
+          </p>
+          <ul class="results">
+            <li>Range: up to 300 ft at 2.4 GHz</li>
+            <li>Simulated peak gain: 14.2 dBi (4nec2)</li>
+            <li>[Measured gain / efficiency vs. simulation]</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Project: Eagle Scout -->
+      <article class="project">
+        <div class="project-media">
+          <figure>
+            <img src="images/eagle-table.jpg" alt="A refurbished and stained arboretum table" loading="lazy">
+            <figcaption>FIG. 2.4a · Refurbished table</figcaption>
+          </figure>
+          <div class="gallery single">
+            <figure>
+              <img src="images/eagle-staining.jpg" alt="Ben applying stain to table boards" loading="lazy">
+              <figcaption>FIG. 2.4b · Staining</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Eagle Scout Project: Lake Wilderness Arboretum</h3>
+          <dl class="project-block">
+            <div><dt>Role</dt><dd>Project Lead</dd></div>
+            <div><dt>Date</dt><dd>2023</dd></div>
+            <div><dt>Scope</dt><dd>20 tables · ~15 volunteers · $500</dd></div>
+          </dl>
+          <p>
+            Planned and led the refurbishment of 20 tables for the Lake Wilderness Arboretum,
+            from the first proposal to completion. I wrote a proposal covering logistics,
+            the timeline and expectations, and presented it to the scout troop's leaders and
+            representatives from the Arboretum.
+          </p>
+          <p>
+            I secured all the materials and funding, including pressure washers, sanding supplies,
+            stain and replacement boards, and kept the project within the Arboretum's $500 budget. I briefed
+            and trained about 15 scouts and adults to help with the work, making sure the Arboretum's
+            safety protocols were followed and the finished tables met a high standard.
+          </p>
+          <ul class="results">
+            <li>20 tables refurbished, on budget</li>
+            <li>Led a volunteer crew of ~15</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="sheet">
+      <h2><span class="callout">03</span> Contact</h2>
+      <ul class="contact-list">
+        <li><span class="tb-label">Email</span><a href="mailto:benjamincstebbins@gmail.com">benjamincstebbins@gmail.com</a></li>
+        <li><span class="tb-label">LinkedIn</span><a href="https://www.linkedin.com/in/benstebbins">linkedin.com/in/benstebbins</a></li>
+        <li><span class="tb-label">GitHub</span><a href="https://github.com/snibbetsneb">github.com/snibbetsneb</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="no-print">
+    <p>© 2026 Ben Stebbins · Drawn to scale-ish</p>
+  </footer>
+
+</body>
+</html>
