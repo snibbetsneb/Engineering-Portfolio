@@ -411,21 +411,19 @@ footer { text-align: center; font-family: var(--mono); font-size: 0.75rem; color
             narrowed down the parts list and the build process.
           </p>
           <p>
-            Because of the boom's unusual geometry, 3D printing was the most practical way to make it.
-            I modeled the boom and stands in SolidWorks, following good design practice so they're easy
-            to modify later. I installed 1 mm copper elements at the designed spacings and soldered the
-            driven element to a coax cable connected to an ESP32.
+            Due to the boom's unusual geometry, 3D printing was a practical way to correctly space
+            directors from each other and minimize impedance from PLA. I installed 1 mm copper elements
+            at the designed spacings and soldered the driven element to a coax cable connected to an
+            ESP32. I then flashed both ESP32’s to be transmitters or receivers with Claude coded bridge
+            network.
           </p>
           <p>
             After the build, I measured gain and directionality and compared them with predictions
-            from 4nec2 simulations. I plotted the results in MATLAB to find the antennas' efficiency
-            relative to the model and to track down the sources of any differences.
+            from 4nec2 simulations. I found the antennas' efficiency relative to the model was slightly
+            worse, likely due to urban interference and impedance from the PLA. The good news is that
+            the gain was sufficient enough to extend connection for small devices to be connected from
+            our apartment rooftop which was previously a deadzone.
           </p>
-          <ul class="results">
-            <li>Range: up to 300 ft at 2.4 GHz</li>
-            <li>Simulated peak gain: 14.2 dBi (4nec2)</li>
-            <li>[Measured gain / efficiency vs. simulation]</li>
-          </ul>
         </div>
       </article>
 
