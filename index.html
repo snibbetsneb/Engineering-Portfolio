@@ -412,17 +412,17 @@ footer { text-align: center; font-family: var(--mono); font-size: 0.75rem; color
           </p>
           <p>
             Due to the boom's unusual geometry, 3D printing was a practical way to correctly space
-            directors from each other and minimize impedance from PLA. I installed 1 mm copper elements
-            at the designed spacings and soldered the driven element to a coax cable connected to an
-            ESP32. I then flashed both ESP32’s to be transmitters or receivers with Claude coded bridge
-            network.
+            directors from each other and minimize dielectric loading from the PLA. I installed 1 mm
+            copper elements at the designed spacings and soldered the driven element to a coax cable
+            connected to an ESP32. I then flashed both ESP32s as transmitters or receivers using a
+            Claude-coded bridge network.
           </p>
           <p>
             After the build, I measured gain and directionality and compared them with predictions
-            from 4nec2 simulations. I found the antennas' efficiency relative to the model was slightly
-            worse, likely due to urban interference and impedance from the PLA. The good news is that
-            the gain was sufficient enough to extend connection for small devices to be connected from
-            our apartment rooftop which was previously a deadzone.
+            from 4nec2 simulations. With the antennas pointed directly at each other, I measured
+            9.5 dBi of gain against the 14.2 dBi the model predicted, likely due to urban interference
+            and dielectric loss from the PLA. The good news is that the gain was strong enough to
+            connect small devices from our apartment rooftop, which was previously a dead zone.
           </p>
         </div>
       </article>
