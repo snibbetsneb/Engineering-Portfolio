@@ -343,7 +343,27 @@ footer { text-align: center; font-family: var(--mono); font-size: 0.75rem; color
             <h3>NACA 0012 Airfoil Machining</h3>
             <span class="project-date">November 2026 – December 2026</span>
           </div>
-          <p>[Placeholder: you'll write this section.]</p>
+          <p>
+            Machined NACA 0012 airfoil sections for PSP lab, which needed test pieces to run trip
+            strips on in the wind tunnel. I imported the airfoil profile to SolidWorks, generated
+            the toolpaths in Fusion 360, and cut the parts on a 3-axis CNC mill.
+          </p>
+          <p>
+            Because a 3-axis mill setup can only reach the 2 inch drill bit length, and our necessary
+            span needed was 5.2 inches, it was clear that the part would need to be split into two and
+            flipped throughout. The general machining setup was numerous adaptive roughing passes and
+            a contour finish pass, plus drilling for the dowel pin holes.
+          </p>
+          <p>
+            On the first attempt I flipped the part into the wrong orientation, so the leading edge of
+            the left was opposite the right side. Due to the symmetry of the specific airfoil, I did not
+            need to redo any tool pathing. Instead, I re-cut the part and set the origin correctly after
+            flipping.
+          </p>
+          <ul class="results">
+            <li>5.2 in span, machined as two dowel-pinned halves</li>
+            <li>Recovered a mis-flipped first attempt without new toolpaths</li>
+          </ul>
         </div>
       </article>
 
