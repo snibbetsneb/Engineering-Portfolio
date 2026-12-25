@@ -48,7 +48,7 @@ body {
 a { color: var(--bp-accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-h1, h2, h3, .eyebrow, .tb-label, .nav, dt {
+h1, h2, h3, .eyebrow, .tb-label, .nav {
   font-family: var(--mono);
   letter-spacing: 0.04em;
 }
@@ -113,7 +113,16 @@ h2 {
   border-top: 1px dashed var(--bp-line);
 }
 .project:first-of-type { border-top: none; padding-top: 0.5rem; }
-.project h3 { margin: 0 0 0.8rem; font-size: 1.2rem; font-weight: 500; }
+.project-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  column-gap: 1rem; row-gap: 0.2rem;
+  margin: 0 0 0.8rem;
+}
+.project h3 { flex: 1 1 14rem; margin: 0; font-size: 1.2rem; font-weight: 500; }
+.project-date {
+  flex: none; white-space: nowrap;
+  font-family: var(--mono); font-size: 0.8rem; color: var(--bp-muted);
+}
 
 .img-placeholder, .project-media img {
   width: 100%;
@@ -141,17 +150,6 @@ figcaption {
 .gallery.single img { aspect-ratio: 16 / 9; }
 .project-media img.plot { object-fit: contain; background: #fff; }
 
-.project-block {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border: 1px solid var(--bp-line);
-  margin: 0 0 1rem;
-  font-size: 0.85rem;
-}
-.project-block > div { padding: 0.4rem 0.6rem; border-right: 1px solid var(--bp-line); }
-.project-block > div:last-child { border-right: none; }
-dt { font-size: 0.65rem; text-transform: uppercase; color: var(--bp-muted); }
-dd { margin: 0; }
 
 .results { padding-left: 1.1rem; color: var(--bp-muted); }
 
@@ -276,7 +274,7 @@ footer { text-align: center; font-family: var(--mono); font-size: 0.75rem; color
   .print-url { font-family: var(--mono); font-size: 9pt; color: var(--bp-muted); margin: 0 0 0.2in; }
 
   .project { break-inside: avoid; page-break-inside: avoid; gap: 0.25in; padding: 0.2in 0; }
-  h2, h3 { break-after: avoid; }
+  h2, h3, .project-head { break-after: avoid; }
 
   .img-placeholder { background: #f3f6fa; }
   .project-media img { max-height: 2.4in; }
@@ -328,12 +326,10 @@ footer { text-align: center; font-family: var(--mono); font-size: 0.75rem; color
           <div class="img-placeholder">FIG. 2.1 · Airfoil photo / CAD render</div>
         </div>
         <div class="project-body">
-          <h3>Airfoil Machining Project</h3>
-          <dl class="project-block">
-            <div><dt>Role</dt><dd>[Your role]</dd></div>
-            <div><dt>Date</dt><dd>2026 · In progress</dd></div>
-            <div><dt>Tools</dt><dd>[Machines, CAD/CAM software]</dd></div>
-          </dl>
+          <div class="project-head">
+            <h3>Airfoil Machining Project</h3>
+            <span class="project-date">November 2026 – December 2026</span>
+          </div>
           <p>[Placeholder: you'll write this section.]</p>
         </div>
       </article>
@@ -344,12 +340,10 @@ footer { text-align: center; font-family: var(--mono); font-size: 0.75rem; color
           <div class="img-placeholder">FIG. 2.2 · Gimbal assembly</div>
         </div>
         <div class="project-body">
-          <h3>Two-Axis Antenna Tracking Gimbal</h3>
-          <dl class="project-block">
-            <div><dt>Role</dt><dd>[Your role]</dd></div>
-            <div><dt>Date</dt><dd>2026</dd></div>
-            <div><dt>Tools</dt><dd>[Tools]</dd></div>
-          </dl>
+          <div class="project-head">
+            <h3>Two-Axis Antenna Tracking Gimbal</h3>
+            <span class="project-date">September 2026 – Present</span>
+          </div>
           <p>[Placeholder: you'll write this section.]</p>
         </div>
       </article>
@@ -373,12 +367,10 @@ footer { text-align: center; font-family: var(--mono); font-size: 0.75rem; color
           </div>
         </div>
         <div class="project-body">
-          <h3>2.4 GHz Yagi-Uda Directional Antennas</h3>
-          <dl class="project-block">
-            <div><dt>Role</dt><dd>Designer / Builder</dd></div>
-            <div><dt>Date</dt><dd>2026</dd></div>
-            <div><dt>Tools</dt><dd>SolidWorks, 4nec2, MATLAB, ESP32</dd></div>
-          </dl>
+          <div class="project-head">
+            <h3>2.4 GHz Yagi-Uda Directional Antennas</h3>
+            <span class="project-date">April 2026 – October 2026</span>
+          </div>
           <p>
             Researched and built two Yagi-Uda antennas that direct and receive 2.4 GHz signals
             up to 300 feet away with minimal loss. I started by studying earlier designs and
@@ -419,12 +411,10 @@ footer { text-align: center; font-family: var(--mono); font-size: 0.75rem; color
           </div>
         </div>
         <div class="project-body">
-          <h3>Eagle Scout Project: Lake Wilderness Arboretum</h3>
-          <dl class="project-block">
-            <div><dt>Role</dt><dd>Project Lead</dd></div>
-            <div><dt>Date</dt><dd>2023</dd></div>
-            <div><dt>Scope</dt><dd>20 tables · ~15 volunteers · $500</dd></div>
-          </dl>
+          <div class="project-head">
+            <h3>Eagle Scout Project: Lake Wilderness Arboretum</h3>
+            <span class="project-date">March 2023 – October 2023</span>
+          </div>
           <p>
             Planned and led the refurbishment of 20 tables for the Lake Wilderness Arboretum,
             from the first proposal to completion. I wrote a proposal covering logistics,
